@@ -1,0 +1,614 @@
+% Three questions on the initial non-repetitive complexity of infinite words. Dylan Ireland, December 2026.
+% One file, the references are at the end. Compile with pdflatex, two runs.
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Three questions on the initial non-repetitive complexity of infinite words}, pdfauthor={Dylan Ireland}}
+
+\setlength{\textwidth}{6.2in}
+\setlength{\oddsidemargin}{0.15in}
+\setlength{\evensidemargin}{0.15in}
+\setlength{\emergencystretch}{1em}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{question}{Question}
+\numberwithin{equation}{section}
+
+\newcommand{\inrc}{\operatorname{inrc}}
+\newcommand{\bx}{{\mathbf x}}
+\newcommand{\by}{{\mathbf y}}
+\newcommand{\bz}{{\mathbf z}}
+\newcommand{\br}{{\mathbf r}}
+\newcommand{\file}[1]{\texttt{#1}}
+
+\title[Initial non-repetitive complexity]{Three questions on the initial non-repetitive complexity of infinite words}
+\author{Dylan Ireland}
+\date{December 2026}
+\subjclass[2020]{68R15, 37B10}
+\keywords{combinatorics on words, initial non-repetitive complexity, squarefree word, ruler sequence, factor complexity}
+
+\begin{document}
+
+\begin{abstract}
+For an infinite word $\mathbf x$ let $\operatorname{inrc}_{\mathbf x}(n)$ be the number of factors of length $n$ that one
+sees, reading $\mathbf x$ from left to right, before one of them occurs for the second time. Nicholson and Rampersad
+studied this initial non-repetitive complexity and asked how slowly it can grow for squarefree words. We show that for
+every infinite squarefree word $\mathbf x$ and every $N\ge1$ there is an $n$ with $N\le n\le2N-1$ and
+$\operatorname{inrc}_{\mathbf x}(n)\ge2n$. So the upper limit of $\operatorname{inrc}_{\mathbf x}(n)/n$ is at least $2$,
+and in this sense their examples are optimal. The ruler word $0102010301020104\cdots$ satisfies
+$\operatorname{inrc}_{\mathbf x}(n)\le2n$ for all $n$. We prove that it is the only infinite squarefree word with this
+property, up to the names of the letters, which answers another of their questions. The proofs compare successive
+repetitions and use only the definition of a square. The third question is about words with
+$\operatorname{inrc}_{\mathbf x}(n)=\Theta(n^d)$. We construct such words for every integer $d\ge1$, and we show that the
+number of all their factors of length $n$ can have every order of growth that is at least $n^d$ and occurs for some
+infinite word over a finite alphabet.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+\subsection{The function}
+
+Let $\bx=x_0x_1x_2\cdots$ be an infinite word over a finite or infinite alphabet. The \emph{factor} of length $n$ at
+position $i$ is the word $x_ix_{i+1}\cdots x_{i+n-1}$. For $n\ge1$ let $\inrc_\bx(n)$ be the largest $m$ such that the
+factors of length $n$ at the positions $0,1,\dots,m-1$ are pairwise different. In other words, $\inrc_\bx(n)$ is the
+smallest $j$ such that the factor of length $n$ at position $j$ has already occurred at a position $i<j$. If there is
+no such $j$, which is possible only over an infinite alphabet, we put $\inrc_\bx(n)=\infty$.
+
+This function was introduced by Moothathu \cite{Mo} and independently by Bugeaud and Kim \cite{BK}, who work with the
+length $r(n,\bx)=\inrc_\bx(n)+n$ of the shortest prefix that contains two occurrences of a factor of length $n$.
+Nicholson and Rampersad \cite{NR} call it the \emph{initial non-repetitive complexity}. They compute it for the
+Thue-Morse, the Fibonacci and the Tribonacci word, and study it for squarefree words. Formulas for larger classes of
+words are due to Medkov\'a, Pelantov\'a and Vandomme \cite{MPV} and to Peltom\"aki \cite{Pe}. Clearly
+$\inrc_\bx(n)\le c_\bx(n)$, where $c_\bx(n)$ is the \emph{factor complexity}, the number of all different factors of
+$\bx$ of length $n$.
+
+A \emph{square} is a word $ww$ with a nonempty word $w$, and a word is \emph{squarefree} if none of its factors is a
+square. If $\bx$ is squarefree and the same factor of length $n$ occurs at the positions $i<j$, then $j-i>n$, because
+otherwise $x_i\cdots x_{j-1}$ would be followed by a copy of itself. Hence
+\begin{equation}\label{eq:trivial}
+  \inrc_\bx(n)\ge n+1\qquad\text{for every infinite squarefree word $\bx$ and all $n\ge1$.}
+\end{equation}
+
+Our main example is the \emph{ruler word} $\br=0102010301020104\cdots$, in which the letter $r_t$ is the exponent of
+the largest power of $2$ that divides $t+1$. It is the limit of the words $Z_k$, where $Z_0$ is empty and
+$Z_{k+1}=Z_k\,k\,Z_k$, and it is the lexicographically least infinite squarefree word over the alphabet
+$\{0,1,2,\dots\}$ \cite{GS}. Table~\ref{tab:ruler} shows the first values of $\inrc_\br$. We have $\inrc_\br(n)=2^k$
+for $2^{k-1}\le n<2^k$, see Lemma~\ref{lem:ruler}. So $\inrc_\br(n)\le2n$ for all $n$, with equality exactly for the
+powers of $2$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{l*{16}{r}}
+\toprule
+$n$ & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12 & 13 & 14 & 15 & 16\\
+\midrule
+$\inrc_\br(n)$ & 2 & 4 & 4 & 8 & 8 & 8 & 8 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 16 & 32\\
+$2n$ & 2 & 4 & 6 & 8 & 10 & 12 & 14 & 16 & 18 & 20 & 22 & 24 & 26 & 28 & 30 & 32\\
+\bottomrule
+\end{tabular}
+\caption{The initial non-repetitive complexity of the ruler word.}
+\label{tab:ruler}
+\end{table}
+
+\subsection{The questions}
+
+Nicholson and Rampersad end their paper with five open questions. The first four are, in our words, the following.
+
+\begin{question}\label{q:one}
+If $\limsup_{n\to\infty}\inrc_\bx(n)/n<1/(1+\varphi^2)$, where $\varphi$ is the golden ratio, then $\bx$ is ultimately
+periodic \cite[Theorem 1]{NR}. Is this constant best possible? Can it be replaced by $1$?
+\end{question}
+
+\begin{question}\label{q:two}
+Is there an infinite word with $\inrc_\bx(n)=\Theta(n^d)$ for every positive integer $d$? What are the possibilities
+for the factor complexity of such a word?
+\end{question}
+
+\begin{question}\label{q:three}
+Is the ruler word the only infinite squarefree word, up to a permutation of the alphabet, with $\inrc_\bx(n)\le2n$ for
+all $n$?
+\end{question}
+
+\begin{question}\label{q:four}
+Are the squarefree words in \cite[Section 7]{NR} optimal, or are there squarefree words whose initial non-repetitive
+complexity grows more slowly?
+\end{question}
+
+The words in Question~\ref{q:four} are the ruler word, a word over five letters and a word over three letters. For
+these words the lower limit of $\inrc_\bx(n)/n$ is $1$, and the upper limit is at most $2$. The fifth question is
+about the similar function where one may begin to read the word at any position. We do not consider it here.
+
+Question~\ref{q:one} was answered by Bugeaud and Kim: a word $\bx$ is ultimately periodic if and only if
+$r(n,\bx)\le2n$, that is, $\inrc_\bx(n)\le n$, for all sufficiently large $n$ \cite[Theorem 2.3]{BK}. So the constant
+can be replaced by $1$, and by no larger number, because the upper limit is $1$ for the Fibonacci word
+\cite[Section 3]{NR}, which is not ultimately periodic. We know of no earlier answer to the other three questions.
+
+\subsection{Results}
+
+\begin{theorem}\label{thm:lower}
+Let $\bx$ be an infinite squarefree word and let $N\ge1$ be an integer. Then there is an integer $n$ with
+$N\le n\le2N-1$ and $\inrc_\bx(n)\ge2n$.
+\end{theorem}
+
+Hence the upper limit of $\inrc_\bx(n)/n$ is at least $2$ for every infinite squarefree word, while the lower limit is
+at least $1$ by \eqref{eq:trivial}. So both limits are as small as possible for the words in Question~\ref{q:four},
+and the upper limit is equal to $2$. In the sense of these limits the examples are optimal, and this is our answer to
+the question. The number $2N-1$ in the theorem is best possible for every $N$, see the end of Section~\ref{sec:lower}.
+
+\begin{theorem}\label{thm:unique}
+Let $K\ge1$, and let $\bx$ be an infinite squarefree word with $\inrc_\bx(n)\le2n$ for $1\le n\le2^K-1$. Then the
+first $2^{K+1}-1$ letters of $\bx$ are, up to the names of the letters, those of the ruler word. In particular, the
+ruler word is, up to the names of the letters, the only infinite squarefree word with $\inrc_\bx(n)\le2n$ for all
+$n\ge1$.
+\end{theorem}
+
+So the answer to Question~\ref{q:three} is yes. It follows that no squarefree word over a finite alphabet satisfies
+$\inrc_\bx(n)\le2n$ for all $n$.
+
+\begin{theorem}\label{thm:growth}
+Let $d\ge1$ be an integer, and let $\bz$ be an infinite word over a finite alphabet with at least two letters. There
+are an infinite word $\by$ over the same alphabet and a constant $C$ such that $\inrc_\by(n)=\Theta(n^d)$, and
+$c_\bz(n)\le c_\by(n)\le c_\bz(n)+Cn^d$ for all $n\ge1$.
+\end{theorem}
+
+This answers the first part of Question~\ref{q:two}. For the second part, note that $\inrc_\by(n)\le c_\by(n)$. So the
+factor complexity of such a word is at least of the order $n^d$. The theorem says that this is the only restriction on
+its order of growth: if $c_\bz(n)\ge\alpha n^d$ for all $n$ with a constant $\alpha>0$, then
+$c_\by(n)=\Theta(c_\bz(n))$. There are two extreme cases. For $\bz=000\cdots$ we get $c_\by(n)=\Theta(n^d)$, and if
+all words over the alphabet are factors of $\bz$, then they are factors of $\by$ too. For $d=1$ these cases are close
+to what was known, see \cite[Theorem 10 and Proposition 3]{NR} and \cite[Section 2]{BK}. For words with
+$\liminf\inrc_\bx(n)/n\ge1$ Cappallo \cite{Ca} found the two smallest possible values of $\limsup c_\bx(n)/n$.
+
+\subsection{The idea of the proofs}
+
+For the first two theorems we follow the first repetitions in a squarefree word. We take the first repeated factor of
+some length, extend both occurrences to the right as long as they agree, say to the length $e$, and go on with the
+first repeated factor of length $e+1$. If two successive repetitions have different distances $p$ and $p'$, then they
+cannot overlap much, because otherwise there would be a square. This leaves four cases, see Table~\ref{tab:cases}. If
+$\inrc_\bx(n)<2n$, only one of them is possible, and in this case the right end of the repeated factor moves to the
+left while its length grows. This cannot go on for long. For the third theorem we insert prefixes of $\bz$, rarely,
+into a word with small complexity.
+
+\section{Successive repetitions}\label{sec:runs}
+
+In this section $\bx$ is an infinite squarefree word. For integers $0\le a\le b$ let $\bx[a,b)$ be the word
+$x_ax_{a+1}\cdots x_{b-1}$, and let $[a,b)$ be the set of the positions $a,a+1,\dots,b-1$. We use that $\bx$ is
+squarefree only in the following form.
+\begin{equation}\label{eq:square}
+  \text{If $p\ge1$, then $x_t=x_{t+p}$ cannot hold for $p$ successive positions $t$.}
+\end{equation}
+Indeed, if it holds for all $t\in[a,a+p)$, then $\bx[a,a+p)=\bx[a+p,a+2p)$, and $\bx$ contains a square.
+
+Let $N\ge1$ and $e_0=N-1$. Suppose that $e_{k-1}$ is defined for some $k\ge1$ and that $\inrc_\bx(e_{k-1}+1)$ is
+finite. Then we put $j_k=\inrc_\bx(e_{k-1}+1)$. There is exactly one position $i_k<j_k$ at which the same factor of
+length $e_{k-1}+1$ occurs as at $j_k$. Let $p_k=j_k-i_k$, and let $e_k$ be the largest integer $e$ with
+$\bx[i_k,i_k+e)=\bx[j_k,j_k+e)$. By \eqref{eq:square} it exists, and $e_k\le p_k-1$. We call the triple
+$(i_k,p_k,e_k)$ the $k$th \emph{run} from $N$, and we put $M_k=i_k+e_k$. The construction gives
+\begin{gather}
+  e_{k-1}+1\le e_k\le p_k-1,\label{eq:length}\\
+  i_k+p_k=j_k=\inrc_\bx(e_{k-1}+1)\le j_{k+1},\label{eq:order}\\
+  x_t=x_{t+p_k}\ \text{ for all $t\in[i_k,M_k)$, but not for $t=M_k$.}\label{eq:run}
+\end{gather}
+The inequality in \eqref{eq:order} holds because $\inrc_\bx$ is non-decreasing: a repeated factor of length $n+1$
+begins with a repeated factor of length $n$. For example, the runs from $1$ in the ruler word are $(0,2,1)$,
+$(0,4,3)$, $(0,8,7)$, and so on.
+
+\begin{lemma}\label{lem:steps}
+Let $(i,p,e)$ and $(i',p',e')$ be two successive runs from $N$, and let $M=i+e$, $M'=i'+e'$ and $j'=i'+p'$. Then
+exactly one of the conditions in Table~\ref{tab:cases} is true, and it implies the conclusion and the consequence in
+the same row.
+\end{lemma}
+
+\begin{table}[ht]
+\centering
+\small
+\begin{tabular}{@{}cllll@{}}
+\toprule
+case & \multicolumn{2}{l}{condition} & conclusion & consequence\\
+\midrule
+(a) & $p'>p$ & $i'\ge i$ & $j'\ge i+e+p+1$ & $j'\ge2e+2$, equality only if $i=0$, $p=e+1$\\
+(b) & $p'>p$ & $i'<i$, $M'\ge M$ & $p'\ge p+e+1$ & $j'\ge2e+2$, equality only if $i'=0$, $p=e+1$\\
+(c) & $p'>p$ & $i'<i$, $M'<M$ & none & none\\
+(d) & $p'\le p$ & & $i'\ge i+e+1$ & $j'\ge2e+3$\\
+\bottomrule
+\end{tabular}
+\caption{The four cases for a run $(i,p,e)$ and the next run $(i',p',e')$.}
+\label{tab:cases}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=0.98cm,y=0.8cm]
+  \fill[black!20] (2.5,1.6) rectangle (4,2);
+  \fill[black!20] (7.5,1.6) rectangle (9,2);
+  \draw (0.5,1.6) rectangle (4,2);
+  \draw (5.5,1.6) rectangle (9,2);
+  \node[above] at (0.5,2) {$i$};
+  \node[above] at (4,2) {$M$};
+  \node[above] at (5.5,2) {$i+p$};
+  \node[above] at (9,2) {$M+p$};
+  \fill[black!20] (2.5,0) rectangle (4,0.4);
+  \fill[black!20] (9.5,0) rectangle (11,0.4);
+  \draw (2.5,0) rectangle (6.5,0.4);
+  \draw (9.5,0) rectangle (13.5,0.4);
+  \node[below] at (2.5,0) {$i'$};
+  \node[below] at (6.5,0) {$M'$};
+  \node[below] at (9.5,0) {$i'+p'$};
+  \node[below] at (13.5,0) {$M'+p'$};
+  \draw[dotted] (2.5,0.4) -- (2.5,1.6);
+  \draw[dotted] (4,0.4) -- (4,1.6);
+  \draw[dotted] (7.5,1.6) -- (7.5,0.8);
+  \draw[dotted] (9.5,0.4) -- (9.5,1.2);
+  \draw[<->] (7.5,1) -- (9.5,1);
+  \node[below] at (8.5,1) {$p'-p$};
+\end{tikzpicture}
+\caption{Two successive runs in case (a). Above are the two equal factors of the first run, below those of the second
+run. The common part of the boxes on the left (gray) has copies at the distances $p$ and $p'$. If it had $p'-p$ or more
+positions, these two copies would contain a square.}
+\label{fig:runs}
+\end{figure}
+
+\begin{proof}
+It is clear that exactly one of the conditions is true. We first prove the conclusions.
+
+\smallskip
+\emph{Cases} (a) \emph{and} (b). Let $p'>p$ and $q=p'-p$. If a position $t$ lies in $[i,M)$ and in $[i',M')$, then
+\eqref{eq:run} gives $x_{t+p}=x_t=x_{t+p'}$, that is, $x_s=x_{s+q}$ for $s=t+p$, see Figure~\ref{fig:runs}. By
+\eqref{eq:square} this is not possible for $q$ successive positions. So $[i,M)$ and $[i',M')$ have at most $q-1$
+common positions.
+
+Let $i'\ge i$. Then $M'=i'+e'>i+e=M$ by \eqref{eq:length}, and $[i',M)$ is the common part if $i'<M$. So
+$M-i'\le q-1$, which is also true if $i'\ge M$. This gives $j'=i'+p'\ge M-q+1+p'=i+e+p+1$.
+
+Let $i'<i$ and $M'\ge M$. Then all $e$ positions of $[i,M)$ are common positions. So $e\le q-1$, and
+$p'=p+q\ge p+e+1$.
+
+\smallskip
+\emph{Case} (d). Let $p'\le p$ and $q=p-p'$. By \eqref{eq:order} we have $i'+p'\ge i+p$, that is, $i'\ge i+q$. Since
+$e'>e$, this implies $M'>M+q$. Suppose that $i'\le M$. If $q=0$, then $M$ lies in $[i',M')$, and \eqref{eq:run} for
+the second run gives $x_M=x_{M+p}$, in contradiction to \eqref{eq:run} for the first run. Let $q\ge1$. For every
+$t\in[i',M+q)$ we have $t\in[i',M')$ and $t-q\in[i,M)$, and \eqref{eq:run} gives $x_t=x_{t+p'}=x_{(t-q)+p}=x_{t-q}$.
+Because of $i'\le M$ these are at least $q$ successive positions, in contradiction to \eqref{eq:square}. Hence
+$i'\ge M+1=i+e+1$.
+
+\smallskip
+\emph{The consequences.} By \eqref{eq:length} we have $p\ge e+1$ and $p'\ge e'+1\ge e+2$. In case (a) we get
+$j'\ge i+e+(e+1)+1\ge2e+2$, with equality only if $i=0$ and $p=e+1$. In case (b) we get
+$j'=i'+p'\ge i'+(e+1)+e+1\ge2e+2$, with equality only if $i'=0$ and $p=e+1$. In case (d) we get
+$j'=i'+p'\ge(e+1)+(e+2)$.
+\end{proof}
+
+All four cases occur. For example, in the squarefree word $0\,1\,2\,3\,0\,1\,4\,2\,3\,0\,1\,2\,3\,0\,5\,6\,7\cdots$,
+which continues with new letters, the first two runs from $4$ are $(2,5,4)$ and $(0,9,5)$. This is case (c).
+
+\section{Proof of Theorem~\ref{thm:lower}}\label{sec:lower}
+
+Suppose that $\inrc_\bx(n)\le2n-1$ for all $n$ with $N\le n\le2N-1$. We consider the runs from $N$ up to the first one
+with $e_K\ge2N-1$. They exist, because $\inrc_\bx(e_{k-1}+1)$ is finite as long as $e_{k-1}\le2N-2$, and because the
+numbers $e_k$ increase with $k$. By \eqref{eq:order} and the assumption,
+\begin{equation}\label{eq:jk}
+  j_k=\inrc_\bx(e_{k-1}+1)\le2e_{k-1}+1\qquad(1\le k\le K).
+\end{equation}
+Let $1\le k<K$, and let $(i,p,e)$ and $(i',p',e')$ be the runs with the numbers $k$ and $k+1$. Then $j'\le2e+1$, and
+the consequences in Table~\ref{tab:cases} show that only case (c) is possible. So $M_{k+1}<M_k$ for all $k<K$. With
+\eqref{eq:length} and \eqref{eq:jk} for $k=1$ we get
+\begin{equation}\label{eq:chain}
+  e_K\le M_K\le M_1=i_1+e_1\le i_1+p_1-1=j_1-1\le2e_0=2N-2 .
+\end{equation}
+This contradicts $e_K\ge2N-1$, and Theorem~\ref{thm:lower} is proved.
+
+\smallskip
+\emph{The number $2N-1$ is best possible.} Let $N\ge2$, let $u$ be a word of $2N-2$ different letters, and let $a$ be
+another letter. Let $\bx$ begin with $uau$ and continue with new letters. This word is squarefree: a square would be
+contained in $uau$, which has the length $4N-3$, and it would have the length $4N-2$, because letters are repeated
+only at the distance $2N-1$. Since $u$ occurs at the positions $0$ and $2N-1$, we have $\inrc_\bx(n)\le2N-1<2n$ for
+$N\le n\le2N-2$.
+
+Conversely, let $\bx$ be any infinite squarefree word with $\inrc_\bx(n)\le2n-1$ for $N\le n\le2N-2$. We take the runs
+from $N$ up to the first one with $e_K\ge2N-2$. As above we get \eqref{eq:chain}, now with equality everywhere. Hence
+$K=1$, $i_1=0$, $e_1=2N-2$ and $p_1=2N-1$. So $\bx$ begins with $uau$ for a word $u$ of length $2N-2$ and a letter
+$a$.
+
+\section{Proof of Theorem~\ref{thm:unique}}\label{sec:unique}
+
+\begin{lemma}\label{lem:ruler}
+The ruler word $\br$ is squarefree, and $\inrc_\br(n)=2^k$ for $k\ge1$ and $2^{k-1}\le n<2^k$.
+\end{lemma}
+
+It is well known that $\br$ is squarefree \cite{GS}, and $n<\inrc_\br(n)\le2n$ was proved in \cite[Theorem 33]{NR}.
+
+\begin{proof}
+The letter $k$ occurs only once in $Z_{k+1}=Z_k\,k\,Z_k$. So a square in $Z_{k+1}$ would be contained in $Z_k$, and by
+induction there is none. The word $Z_k$ has length $2^k-1$ and occurs in $\br$ at the positions $0$ and $2^k$. This
+gives $\inrc_\br(n)\le2^k$ for $n<2^k$. Now let $n\ge2^{k-1}$ and $0\le j<2^k$. Exactly one of the numbers
+$j+1,\dots,j+2^{k-1}$ is a multiple of $2^{k-1}$. It is less than $3\cdot2^{k-1}$, so it is $2^{k-1}$ or $2^k$.
+Therefore the factor of length $2^{k-1}$ at position $j$ contains exactly one letter that is greater than $k-2$,
+namely the letter $k-1$ at position $2^{k-1}-1$ or the letter $k$ at position $2^k-1$. So this factor determines $j$.
+Hence the first $2^k$ factors of length $2^{k-1}$ are pairwise different, and
+$\inrc_\br(n)\ge\inrc_\br(2^{k-1})\ge2^k$.
+\end{proof}
+
+Let $K\ge1$ and $m=2^K-1$, and let $\bx$ be an infinite squarefree word with $\inrc_\bx(n)\le2n$ for $1\le n\le m$. We
+consider the runs from $1$ up to the first one with $e_T\ge m$. As in Section~\ref{sec:lower} they exist, and
+$j_k\le2e_{k-1}+2$ for $1\le k\le T$. So for two successive runs $(i,p,e)$ and $(i',p',e')$ among them we have
+$j'\le2e+2$. By Table~\ref{tab:cases}, case (d) is impossible, and there is equality in the cases (a) and (b). In case
+(b) this gives $i'=0$ and $p'=j'=2e+2$. So the step from $(i,p,e)$ to $(i',p',e')$ has one of the following types.
+\begin{itemize}
+\item[(A)] $i=0$, $p=e+1$ and $j'=2e+2$.
+\item[(B)] $i>0$, $p=e+1$, $i'=0$ and $p'=2e+2$.
+\item[(C)] $i'<i$ and $M'<M$.
+\end{itemize}
+Every step with $i=0$ has type (A), and $p=e+1$ holds in the types (A) and (B). The first run is $(0,2,1)$, because
+$e_0=0$ gives $j_1\le2$, while $p_1\ge e_1+1\ge2$.
+
+\begin{lemma}\label{lem:double}
+Let $k\le T$, let the run with number $k$ be $(0,e+1,e)$, and let $2e+1\le m$. Then $k<T$, and the run with number
+$k+1$ is $(0,2e+2,2e+1)$.
+\end{lemma}
+
+\begin{proof}
+Since $e<m$, there is a next run $(i',p',e')$. The step to it has type (A), so $i'+p'=2e+2$. With \eqref{eq:length} we
+get
+\begin{equation}\label{eq:Mprime}
+  M'=i'+e'\le i'+p'-1=2e+1 .
+\end{equation}
+
+\emph{We show that $i'=0$.} Suppose that $i'>0$. By \eqref{eq:length} we have $p'\ge e'+1\ge e+2$, so $1\le i'\le e$.
+By \eqref{eq:Mprime} we have $e'\le2e<m$. So there is a run with number $k+2$, and since $i'>0$, the step to it has
+type (B) or (C).
+
+Suppose that it has type (B). Then $p'=e'+1$, so $M'=2e+1$, and the run with number $k+2$ is $(0,2p',e'')$ with
+$e''>e'>e$. Let $q=p'-(e+1)=e+1-i'$, so that $1\le q\le e$. For every $s\in[0,q)$ the three runs give
+\[
+  x_s=x_{s+e+1},\qquad x_{s+e+1}=x_{s+e+1+p'},\qquad x_s=x_{s+2p'} .
+\]
+For the second equation note that $i'\le s+e+1<q+e+1=p'\le2e+1=M'$. So the letters at the positions $s+e+1+p'$ and
+$s+2p'=(s+e+1+p')+q$ are equal for $q$ successive values of $s$. This contradicts \eqref{eq:square}.
+
+Suppose that the step has type (C). As long as the following steps have type (C), the numbers $M_l$ decrease, so that
+$e_l\le M_l<M'\le2e+1$. Then $e_l\le2e<m$, and there is a next run. This cannot go on forever, because $e_l$ increases
+with $l$. So there is a run with a number $l\ge k+2$ and $M_l<M'$ from which the next step has type (A) or (B). Then
+$p_l=e_l+1$, and
+\[
+  j_l=i_l+p_l=M_l+1\le M'\le2e+1<2e+2=j_{k+1} .
+\]
+This contradicts \eqref{eq:order}. So $i'=0$, and hence $p'=2e+2$.
+
+\emph{We show that $e'=2e+1$.} By \eqref{eq:Mprime} we have $e'\le2e+1$. If $e'\le2e$, then $e'<m$, and there is a run
+with number $k+2$. Since $i'=0$, the step to it has type (A). This gives $p'=e'+1\le2e+1$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unique}]
+The first run is $(0,2,1)$. By Lemma~\ref{lem:double} and induction the run with number $k$ is $(0,2^k,2^k-1)$ for
+$1\le k\le K$. So $\bx[0,2^k-1)=\bx[2^k,2^{k+1}-1)$ for these $k$. Let $v_k=\bx[0,2^k-1)$ for $0\le k\le K+1$, and let
+$c_k$ be the letter of $\bx$ at position $2^k-1$ for $0\le k\le K$. Then $v_0$ is empty, and $v_{k+1}=v_k\,c_k\,v_k$
+for $0\le k\le K$.
+
+The letters $c_0,c_1,\dots,c_K$ are pairwise different. To see this, let $l<k$. The word $v_k$ ends with
+$v_{l+1}=v_lc_lv_l$. If we had $c_k=c_l$, then the prefix $v_kc_k$ of $\bx$ would end with the square $v_lc_lv_lc_l$.
+So if we give the name $k$ to the letter $c_k$, then $v_{K+1}$ becomes $Z_{K+1}$, the prefix of length $2^{K+1}-1$ of
+the ruler word. This proves the first part of the theorem. If $\inrc_\bx(n)\le2n$ for all $n\ge1$, we can apply it to
+every $K$, and $\bx$ is the ruler word up to the names of the letters. By Lemma~\ref{lem:ruler} the ruler word has
+this property.
+\end{proof}
+
+The condition for $n=2^K-1$ is needed in Theorem~\ref{thm:unique}. The word that consists of the first $2^{K+1}-2$
+letters of the ruler word and of new letters after them is squarefree and satisfies $\inrc_\bx(n)\le2n$ for all
+$n\le2^K-2$, but its first new letter stands at a position where the ruler word has the letter $0$.
+
+\section{Proof of Theorem~\ref{thm:growth}}\label{sec:growth}
+
+We may assume that $0$ and $1$ are two letters of the given alphabet. We write $0^h$ for a word of $h$ zeros. A
+\emph{block} of a word is a maximal factor of the form $0^h$ with $h\ge1$. The constants in $O$ and $\Theta$ may
+depend on $d$.
+
+\subsection{Words with small factor complexity}
+
+Let $d\ge2$. The \emph{code} of a tuple $t=(t_1,\dots,t_{d-1})$ of positive integers is the word
+\[
+  C(t)=0^{t_1}1\,0^{t_2}1\cdots0^{t_{d-1}}1\,1
+\]
+of length $t_1+\dots+t_{d-1}+d$. For $M\ge1$ let $S_M$ be the set of these tuples with $\max\{t_1,\dots,t_{d-1}\}=M$,
+and let $\Lambda_M$ be the product of the codes of all $t\in S_M$ in lexicographic order. Let
+\[
+  \bx=\Lambda_1\Lambda_2\Lambda_3\cdots,\qquad P_M=\Lambda_1\Lambda_2\cdots\Lambda_M .
+\]
+For $d=2$ this is the word $011\,0011\,00011\cdots$, and for $d=3$ it begins with $01011\,010011\,001011\,0010011$.
+
+\begin{proposition}\label{prop:codes}
+We have $\inrc_\bx(n)=\Theta(n^d)$ and $c_\bx(n)=\Theta(n^d)$.
+\end{proposition}
+
+\begin{proof}
+In $P_M$ every tuple with entries in $\{1,\dots,M\}$ is coded exactly once. So $P_M$ has the length
+$|P_M|=M^{d-1}\bigl(\frac12(d-1)(M+1)+d\bigr)=\Theta(M^d)$.
+
+\emph{Upper bound for $\inrc_\bx$.} There is a block $0^{n+1}$ in $\Lambda_{n+1}$, and $0^n$ occurs in it at two
+positions. So $\inrc_\bx(n)<|P_{n+1}|=O(n^d)$.
+
+\emph{Lower bound for $\inrc_\bx$.} The word $11$ occurs in $\bx$ only at the ends of the codes, because every other
+letter $1$ is followed by a $0$. So if $11\,C(t)$ is a factor of $\bx$, then $C(t)$ is here one of the codes from
+which $\bx$ is built. Since $t$ is coded only once, $11\,C(t)$ occurs at most once in $\bx$. Let $q=(d-1)M+d$, the
+largest length of a code in $P_M$. We claim that every factor $w$ of $P_M$ of length $2q+1$ contains a word
+$11\,C(t)$. If $w$ begins before the last letter of a code, then it contains the end $11$ of this code and the whole
+next code. If $w$ begins with the last letter of a code, then it contains the next two codes. This proves the claim.
+So each of the $|P_M|-2q$ factors of length $2q+1$ of $P_M$ occurs only once in $\bx$, and
+$\inrc_\bx(2q+1)\ge|P_M|-2q$. Here $q=\Theta(M)$ and $|P_M|=\Theta(M^d)$ with $d\ge2$. Since $\inrc_\bx$ is
+non-decreasing, $\inrc_\bx(n)$ is at least a positive constant times $n^d$.
+
+\emph{Factor complexity.} We have $c_\bx(n)\ge\inrc_\bx(n)$, so we need an upper bound. We fix $n$. At most
+$|P_n|=O(n^d)$ different factors of length $n$ begin in $P_n$. Let $w\ne0^n$ be a factor of length $n$ that begins
+after $P_n$. We call a block \emph{long} if it has at least $n$ zeros. The last code in $P_n$ is $C(n,\dots,n)$, and
+every later code contains a long block too. Since $w$ does not contain a whole long block, it is a factor of a word
+$0^g\,u\,0^{g'}$, where $0^g$ and $0^{g'}$ are two successive long blocks of $\bx$ and $u$ is the word between them.
+It contains at most $n-1$ zeros of each of them, and so it is a factor of $0^n\,u\,0^n$.
+
+We claim that $u$ contains at most $d-2$ blocks. This is clear if the two long blocks belong to the same code.
+Otherwise they belong to successive codes $C(t)$ and $C(t')$. The first one is the last long block of $C(t)$, say the
+block with number $h$, and the second one is the first long block of $C(t')$, say with number $h'$. So $u$ contains
+$(d-1-h)+(h'-1)$ blocks, and we have to show that $h'\le h$. This is clear if $h=d-1$. Let $h<d-1$, and let $M$ be the
+largest entry of $t$. Then $t_{d-1}<n\le M$. So the tuple $(t_1,\dots,t_{d-2},t_{d-1}+1)$ also belongs to $S_M$. It
+follows directly after $t$ in the lexicographic order, so it is $t'$. Hence $t'_h=t_h\ge n$ and $h'\le h$.
+
+The blocks of $u$ have less than $n$ zeros. Between them there is one letter $1$, or $11$ at the end of a code. So for
+given $n$ there are only $O(n^{d-2})$ possible words $u$. Each of the words $0^n\,u\,0^n$ has length $O(n)$, and so
+they have only $O(n^{d-1})$ different factors $w$ of length $n$. This gives $c_\bx(n)=O(n^d)$.
+\end{proof}
+
+For $d=1$ let $\bx=0100101001001\cdots$ be the Fibonacci word, the limit of the words $f_0=0$, $f_1=01$,
+$f_{k+1}=f_kf_{k-1}$. It satisfies $c_\bx(n)=n+1$ and $\inrc_\bx(n)=\Theta(n)$ \cite[Theorem 10]{NR}.
+
+\subsection{Insertion of other words}
+
+Let $\bz$ be an infinite word over the given finite alphabet. We insert prefixes of $\bz$ into the word $\bx$ from the
+last subsection, but so rarely that the function $\inrc$ does not change much. In order to control the factor
+complexity we do this only at special positions, which we call \emph{good}. For $d\ge2$ these are the lengths
+$|P_1|,|P_2|,|P_3|,\dots$, and for $d=1$ the lengths $|f_2|,|f_4|,|f_6|,\dots$ There is a positive integer $\gamma$
+such that for every $n\ge1$
+\begin{equation}\label{eq:good}
+  \text{the words $\bx[g-n,g)$ and $\bx[g,g+n)$ are the same for all good positions $g\ge\gamma n^d$.}
+\end{equation}
+For $d\ge2$ we choose $\gamma$ with $|P_n|\le\gamma n^d$ for all $n$. Then $g=|P_M|$ with $M\ge n$, and
+\eqref{eq:good} is true, because $P_M$ ends with $0^M11$ and is followed by a word that begins with
+$(01)^{d-2}0^{M+1}$. For $d=1$ we take $\gamma=1$. Let $g=|f_k|\ge n$ with an even $k\ge2$. For even $k'\ge k$ the
+word $f_{k'}$ ends with $f_k$. The word $\bx$ begins with $f_{k+2}=f_kf_{k-1}f_k$, and $f_{k-1}f_k$ and $f_kf_{k-1}$
+differ only in their last two letters \cite[Lemma 11]{NR}. So $\bx[g,g+n)=\bx[0,n)$, because
+$n\le|f_k|\le|f_{k-1}f_k|-2$.
+
+Since the alphabet is finite, we can choose letters $z'_1,z'_2,\dots$ one after the other such that for every $n$
+infinitely many prefixes of $\bz$ end with $z'_n\cdots z'_2z'_1$. Let $\ell_0=1$. For $r=1,2,\dots$ we choose a prefix
+$Y_r$ of $\bz$ and a good position $\ell_r$ such that
+\begin{equation}\label{eq:choice}
+  Y_r\text{ ends with }z'_{\ell_{r-1}}\cdots z'_2z'_1\quad\text{and}\quad\ell_r\ge(\ell_{r-1}+|Y_1|+\dots+|Y_r|)^r .
+\end{equation}
+Let $\by$ arise from $\bx$ by inserting $Y_r$ directly before the letter $x_{\ell_r}$, for every $r\ge1$.
+
+For $m\ge0$ let $b(m)$ be the sum of the lengths $|Y_r|$ over all $r$ with $\ell_r\le m$. Then $b(m)\le m$ by
+\eqref{eq:choice}. The letter $x_m$ has the position $m+b(m)\le2m$ in $\by$, and the letters of $Y_r$ have positions
+between $\ell_r$ and $2\ell_r-1$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}: the factor complexity]
+Since $|Y_r|\ge\ell_{r-1}$, every factor of $\bz$ is a factor of some $Y_r$. So $c_\bz(n)\le c_\by(n)$. For the upper
+bound we fix $n$ and look at the factors of length $n$ at all positions of $\by$. There are at most $2\gamma n^d$
+different ones at the positions less than $2\gamma n^d$, at most $c_\bx(n)=O(n^d)$ different ones that contain no
+inserted letter, and at most $c_\bz(n)$ different ones that lie inside a word $Y_r$. In all other places the factor
+contains, for some $r$, the first letter of $Y_r$ and the letter before it, or the last letter of $Y_r$ and the letter
+after it. Here $\ell_r\ge\gamma n^d$, because otherwise the factor would begin at a position less than $2\gamma n^d$.
+Let $r_0$ be the smallest $r$ with $\ell_r\ge\gamma n^d$. For $r=r_0$ there are less than $2n$ such places. Let
+$r>r_0$. By \eqref{eq:choice} we have $|Y_r|\ge\ell_{r-1}\ge n$, $\ell_r-\ell_{r-1}\ge|Y_r|\ge n$ and
+$\ell_{r+1}-\ell_r\ge|Y_{r+1}|\ge n$. So the factor is contained in $\bx[\ell_r-n,\ell_r)\,\bz[0,n)$ or in
+$z'_n\cdots z'_1\,\bx[\ell_r,\ell_r+n)$. By \eqref{eq:good} these two words of length $2n$ do not depend on $r$.
+Together we get $c_\by(n)\le c_\bz(n)+O(n^d)$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:growth}: the function $\inrc_\by$]
+Let $A\ge1$ be a constant and $n\ge\max\{A,\ell_d\}$. Then
+\begin{equation}\label{eq:rare}
+  \text{there is at most one $r$ with $n<\ell_r\le An^d$, and for this $r$ we have $|Y_r|\le n$.}
+\end{equation}
+Indeed, if $\ell_r>n$, then $r\ge d+1$, and $\ell_{r+1}\ge\ell_r^{r+1}>n^{d+1}\ge An^d$ by \eqref{eq:choice}. If also
+$\ell_r\le An^d$, then $|Y_r|^r\le\ell_r\le An^d\le n^{d+1}\le n^r$.
+
+Consider two factors of length $7n$ of $\bx$, or two such factors of $\by$, that end before the position $An^d$. We
+divide each of them into seven pieces of length $n$. We say that $Y_r$ \emph{touches} a piece of $\bx$ if it is
+inserted in the interior of this piece, and that it touches a piece of $\by$ if one of its letters lies in this piece.
+The words $Y_r$ with $\ell_r\le n$ touch at most the first two pieces of each factor, because they are inserted into
+$\bx$ at positions that are at most $n$, and their letters have positions less than $2n$ in $\by$. By \eqref{eq:rare}
+at most one other word $Y_r$ touches one of the pieces, and it touches at most two pieces of each factor. Since
+$2+2+2<7$, there is an $s\in\{0,\dots,6\}$ such that the pieces with number $s$ of both factors are not touched.
+
+\emph{Upper bound.} Let $j=\inrc_\bx(7n)$, and let $i<j$ be the position with $\bx[i,i+7n)=\bx[j,j+7n)$. Then
+$j+7n\le An^d$ with a constant $A$. For large $n$ we get two equal factors $\bx[i+sn,i+sn+n)$ and $\bx[j+sn,j+sn+n)$
+that are not touched. They are also factors of $\by$, at two different positions that are at most $2(j+6n)$. So
+$\inrc_\by(n)\le2An^d$.
+
+\emph{Lower bound.} Let $j=\inrc_\by(7n)$, and let $i<j$ be the position with $\by[i,i+7n)=\by[j,j+7n)$. By the upper
+bound $j+7n\le An^d$ with another constant $A$. For large $n$ we get two equal factors $\by[i+sn,i+sn+n)$ and
+$\by[j+sn,j+sn+n)$ without inserted letters. They are also factors of $\bx$, at two different positions that are at
+most $j+6n$. So $\inrc_\bx(n)\le\inrc_\by(7n)+6n$. For $d\ge2$ it follows that $\inrc_\by(7n)$ is at least a positive
+constant times $n^d$ for all large $n$. Since $\inrc_\by$ is non-decreasing, we get $\inrc_\by(n)=\Theta(n^d)$.
+
+For $d=1$ let $p=j-i$. We have $y_t=y_{t+p}$ for all $t\in[i,i+7n)$. If $4p\le n$, then the factor $\by[i+sn,i+sn+n)$
+of the Fibonacci word $\bx$ begins with $wwww$ for a word $w$ of length $p$. But the Fibonacci word contains no fourth
+power \cite{MP}. So $\inrc_\by(7n)=j\ge p>n/4$ for all large $n$, and again $\inrc_\by(n)=\Theta(n)$.
+\end{proof}
+
+\section{Programs}\label{sec:programs}
+
+Two Python programs accompany this paper as ancillary files. They need no other packages and run for less than a
+minute. No proof uses them, but Theorems~\ref{thm:lower} and~\ref{thm:unique} were found with searches like the two in
+the program \file{verify.py}, which go through all possibilities in small cases.
+
+For Theorem~\ref{thm:lower} the program begins with a word in which all letters are different. For $n=N,N+1,\dots$ it
+makes two factors of length $n$ at positions $i<j\le2n-1$ equal by identifying letters, in all possible ways, and
+keeps the results that are squarefree. For $N=2,\dots,7$ nothing is left at $n=2N-1$, and at $n=2N-2$ only the example
+$uau\cdots$ of Section~\ref{sec:lower} is left. For Theorem~\ref{thm:unique} it builds squarefree words letter by
+letter, where a new letter is always allowed. For $K=1,\dots,5$ all words with $\inrc_\bx(n)\le2n$ for $n\le2^K-1$
+have the same first $2^{K+1}-1$ letters. The program also tests Lemma~\ref{lem:steps} on random squarefree words and
+the steps in Section~\ref{sec:growth} for small $n$.
+
+The program \file{second\_check.py} shares no code with it. It tests Lemma~\ref{lem:steps} on all words that consist
+of a squarefree word of length $9$ and of new letters, and it exchanges the methods of the two searches, for $N\le4$
+and $K\le4$.
+
+\section{Open questions}\label{sec:open}
+
+The estimates in \cite[Section 7]{NR} show that the words over five and over three letters there satisfy
+$\inrc_\bx(n)\le2n+O(\log n)$. By Theorem~\ref{thm:unique} no squarefree word over a finite alphabet satisfies
+$\inrc_\bx(n)\le2n$ for all $n$. Is there a squarefree word over a finite alphabet for which $\inrc_\bx(n)-2n$ is
+bounded from above?
+
+What is the infimum of $\limsup\inrc_\bx(n)/n$ over all infinite cubefree words? For squarefree words it is $2$, and
+for words without fourth powers it is $1$, because of \cite[Theorem 2.3]{BK} and the Fibonacci word.
+
+\subsection*{Acknowledgments}
+The proofs, the programs and the text were made with generative AI tools under the author's direction. The author
+takes full responsibility for the contents.
+
+\begin{thebibliography}{99}
+\raggedright
+
+\bibitem{BK}
+Y. Bugeaud and D. H. Kim, A new complexity function, repetitions in Sturmian words, and irrationality exponents of
+Sturmian numbers, \emph{Trans. Amer. Math. Soc.} \textbf{371} (2019), 3281-3308.
+\href{https://arxiv.org/abs/1510.00279v3}{arXiv:1510.00279v3}, whose numbering we use.
+
+\bibitem{Ca}
+T. Cappallo, First repetitions and two sharp thresholds for factor complexity, preprint, version 2, 16 December 2026.
+\href{https://hexagonmath.org/2612.01802}{hexagon:2612.01802}.
+
+\bibitem{GS}
+M. Guay-Paquet and J. Shallit, Avoiding squares and overlaps over the natural numbers, \emph{Discrete Math.}
+\textbf{309} (2009), 6245-6254. \href{https://arxiv.org/abs/0901.1397}{arXiv:0901.1397}.
+
+\bibitem{MPV}
+K. Medkov\'a, E. Pelantov\'a, and \'E. Vandomme, On non-repetitive complexity of Arnoux-Rauzy words, \emph{Discrete
+Appl. Math.} \textbf{285} (2020), 423-433. \href{https://arxiv.org/abs/2002.12593}{arXiv:2002.12593}.
+
+\bibitem{MP}
+F. Mignosi and G. Pirillo, Repetitions in the Fibonacci infinite word, \emph{RAIRO Theor. Inform. Appl.} \textbf{26}
+(1992), 199-204. \href{https://doi.org/10.1051/ita/1992260301991}{doi:10.1051/ita/1992260301991}.
+
+\bibitem{Mo}
+T. K. S. Moothathu, Eulerian entropy and non-repetitive subword complexity, \emph{Theoret. Comput. Sci.} \textbf{420}
+(2012), 80-88. \href{https://doi.org/10.1016/j.tcs.2011.11.013}{doi:10.1016/j.tcs.2011.11.013}.
+
+\bibitem{NR}
+J. Nicholson and N. Rampersad, Initial non-repetitive complexity of infinite words, \emph{Discrete Appl. Math.}
+\textbf{208} (2016), 114-122. \href{https://arxiv.org/abs/1507.08206v3}{arXiv:1507.08206v3}, whose numbering we use.
+
+\bibitem{Pe}
+J. Peltom\"aki, Initial nonrepetitive complexity of regular episturmian words and their Diophantine exponents,
+\emph{European J. Combin.} \textbf{118} (2024), 103942. \href{https://arxiv.org/abs/2103.08351}{arXiv:2103.08351}.
+
+\end{thebibliography}
+
+\end{document}

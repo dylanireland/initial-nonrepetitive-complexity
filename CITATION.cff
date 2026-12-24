@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Three questions on the initial non-repetitive complexity of infinite words"
+type: software
+authors:
+  - family-names: Ireland
+    given-names: Dylan
+version: 1.0.0
+date-released: 2026-12-24
+license: MIT
+abstract: >-
+  The initial non-repetitive complexity inrc(n) of an infinite word is the number of factors of length n that one
+  sees, reading from left to right, before one of them occurs for the second time. This repository has a paper that
+  answers three questions of Nicholson and Rampersad about it: every infinite squarefree word has inrc(n) >= 2n for
+  some n from N to 2N-1, for every N; the ruler word is the only squarefree word with inrc(n) <= 2n for all n; and
+  for every d there are words for which inrc(n) grows like n^d, with every possible order of growth of the factor
+  complexity from n^d upwards. Two programs check small cases. Not peer reviewed. The programs and the data are under
+  the MIT License. The paper and the text are under the Creative Commons Attribution 4.0 International License
+  (CC BY 4.0).
+keywords:
+  - combinatorics on words
+  - initial non-repetitive complexity
+  - squarefree word
+  - ruler sequence
+  - factor complexity

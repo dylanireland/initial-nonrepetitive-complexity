@@ -1,0 +1,7 @@
+{
+  "table 1": [2, 4, 4, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 32],
+  "theorem 1.1, largest N in verify.py": 7,
+  "theorem 1.1, largest N in second_check.py": 4,
+  "theorem 1.2, largest K in verify.py": 5,
+  "theorem 1.2, largest K in second_check.py": 4
+}
