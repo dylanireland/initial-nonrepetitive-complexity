@@ -2,7 +2,7 @@
 
 By Dylan Ireland, December 2026. Not peer reviewed. Corrections are welcome: please open an issue.
 
-<!-- paper: add the Hexagon link here -->
+The paper is on Hexagon: [hexagon:2612.10474](https://hexagonmath.org/2612.10474).
 
 Take an endless row of letters and read it from left to right. How many different blocks of n letters do you see
 before one of them comes back? J. Nicholson and N. Rampersad studied this number in 2016 and asked five
