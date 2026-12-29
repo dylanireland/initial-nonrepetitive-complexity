@@ -66,8 +66,8 @@ steps of the proofs on examples.
 
     python3 second_check.py
 
-This takes a few seconds. It shares no code with the first program and does the two searches in another way. Both
-programs run on GitHub after every change. They only cover small cases. That the statements hold in general rests
+This takes a few seconds. It shares no code with the first program and does the two searches in another way.
+They only cover small cases. That the statements hold in general rests
 on the proofs, which do not use them.
 
 ## Earlier work, and what is open
